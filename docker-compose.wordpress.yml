@@ -1,0 +1,56 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: wordpress-root
+    volumes:
+      - wordpress_db:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wordpress_public:/var/www/html
+      - ./wordpress/wp-content/themes/adarsha-accessible:/var/www/html/wp-content/themes/adarsha-accessible:ro
+
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on:
+      - db
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WP_URL: http://localhost:8080
+      WP_TITLE: Adarsha School & College
+      WP_TAGLINE: Quality education, discipline, and service
+      WP_ADMIN_USER: admin
+      WP_ADMIN_PASSWORD: change-me-now
+      WP_ADMIN_EMAIL: admin@example.com
+      WP_TIMEZONE: Asia/Dhaka
+    volumes:
+      - wordpress_public:/var/www/html
+      - ./scripts/setup-wordpress.sh:/tmp/setup-wordpress.sh:ro
+      - ./wordpress/wp-content/themes/adarsha-accessible:/tmp/adarsha-accessible:ro
+    entrypoint: ["sh", "-c"]
+    command: >
+      cp -R /tmp/adarsha-accessible /var/www/html/wp-content/themes/adarsha-accessible &&
+      WP_PATH=/var/www/html WP_DB_HOST=db:3306 THEME_SOURCE=/tmp/adarsha-accessible /tmp/setup-wordpress.sh
+
+volumes:
+  wordpress_db:
+  wordpress_public:
