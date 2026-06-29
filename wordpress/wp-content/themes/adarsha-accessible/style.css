@@ -1,0 +1,75 @@
+/*
+Theme Name: Adarsha Accessible
+Theme URI: https://example.com/adarsha-accessible
+Description: Lightweight, responsive, accessibility-friendly child theme for the Adarsha school WordPress site.
+Author: Adarsha School
+Template: twentytwentyfour
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: adarsha-accessible
+*/
+
+:root {
+  --adarsha-primary: #0f766e;
+  --adarsha-primary-dark: #115e59;
+  --adarsha-focus: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+a:focus-visible,
+button:focus-visible,
+.wp-block-navigation a:focus-visible,
+.wp-block-navigation button:focus-visible {
+  outline: 3px solid var(--adarsha-focus);
+  outline-offset: 3px;
+}
+
+.wp-block-site-title a,
+.wp-block-navigation-item__content {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+  padding: 1.25rem;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+  gap: 0.75rem;
+}
+
+.site-footer-menu,
+.footer-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 782px) {
+  .wp-block-navigation__responsive-container-open {
+    display: flex;
+  }
+
+  .wp-block-navigation__responsive-container:not(.is-menu-open) {
+    display: none;
+  }
+
+  .wp-block-navigation-item__content {
+    min-height: 44px;
+    align-items: center;
+  }
+}
